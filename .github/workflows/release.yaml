@@ -59,7 +59,7 @@ jobs:
       - name: Test
         run: make test
       - name: Vet integration code
-        run: go vet -tags='integration test' ./...
+        run: go vet -tags='integration test sqlite' ./...
       - name: Build and verify agent
         env:
           GOOS: darwin

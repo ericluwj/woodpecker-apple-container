@@ -10,4 +10,4 @@ integration:
 	APPLE_CONTAINER_INTEGRATION=1 go test -race -tags=integration -timeout=20m -v ./backend/apple
 
 server-integration:
-	APPLE_CONTAINER_INTEGRATION=1 go test -race -tags='integration test' -timeout=20m -v ./integration
+	APPLE_CONTAINER_INTEGRATION=1 go test -race -tags='integration test sqlite' -timeout=20m -v ./integration
