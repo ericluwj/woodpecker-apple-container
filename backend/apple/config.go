@@ -128,7 +128,7 @@ func checkCLI(ctx context.Context, c config) (runner, error) {
 		return nil, err
 	}
 	if !supportedCLIVersion(string(out)) {
-		return nil, fmt.Errorf("this release requires container CLI 1.6.1 or legacy 1.5.0")
+		return nil, fmt.Errorf("this release requires container CLI 1.7.1, 1.6.1 or legacy 1.5.0")
 	}
 	if _, err := r.run(ctx, "list", "--all", "--format", "json"); err != nil {
 		return nil, fmt.Errorf("container service unavailable; run container system start as the agent user: %w", err)
@@ -143,7 +143,7 @@ func supportedCLIVersion(output string) bool {
 	if len(fields) < 4 || strings.Join(fields[:3], " ") != "container CLI version" {
 		return false
 	}
-	return fields[3] == "1.6.1" || fields[3] == "1.5.0"
+	return fields[3] == "1.7.1" || fields[3] == "1.6.1" || fields[3] == "1.5.0"
 }
 
 func (*Backend) IsAvailable(ctx context.Context) bool {

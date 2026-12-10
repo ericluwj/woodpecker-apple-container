@@ -7,6 +7,11 @@ func TestSupportedCLIVersion(t *testing.T) {
 		output string
 		want   bool
 	}{
+		{"container CLI version 1.7.1 (build: release, commit: abc)", true},
+		{"container CLI version 1.7.1\n", true},
+		{"container CLI version 1.7.1-rc.1", false},
+		{"container CLI version 1.7.10", false},
+		{"container CLI version 1.6.0 (build: 1.7.1)", false},
 		{"container CLI version 1.6.1 (build: release, commit: abc)", true},
 		{"container CLI version 1.5.0 (build: release, commit: unspeci)\n", true},
 		{"container CLI version 1.6.1\n", true},

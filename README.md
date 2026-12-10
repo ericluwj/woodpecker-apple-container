@@ -11,21 +11,24 @@ concurrent workflows can both use `postgres` without a name collision.
 ## Requirements and build
 
 - Apple silicon Mac, macOS 26 or newer.
-- Apple [`container`](https://github.com/apple/container/releases/tag/1.6.1)
-  **1.6.1** (recommended). Legacy **1.5.0** remains accepted during upgrades.
+- Apple [`container`](https://github.com/apple/container/releases/tag/1.7.1)
+  **1.7.1**. **1.6.1** and legacy **1.5.0** remain accepted
+  during upgrades.
+  Runtime tests currently cover 1.6.1; 1.7.1 compatibility is based on upstream
+  CLI/API review and unit tests until validated on a host running 1.7.1.
   Other versions are rejected because the backend relies on CLI and JSON shapes.
 - Go **1.27.0** or newer. Go's automatic toolchain download can supply 1.27.0
   when building with an older Go installation and `GOTOOLCHAIN=auto`.
 - A Woodpecker **3.21.0** server accessible over gRPC.
 
-The supported targets are Woodpecker **3.21.0** and Apple container **1.6.1**.
+The supported targets are Woodpecker **3.21.0** and Apple container **1.7.1**.
 To upgrade an existing agent, drain its workflows, retain the prior binary and
 configuration, then rebuild and restart the agent.
 Keep the current Apple container runtime during the Woodpecker upgrade. Upgrade
 the server and agent together to Woodpecker 3.21.0. No backend state migration or
 global resource cleanup is required. For a Woodpecker rollback, drain again and
-restore the prior custom agent binary while retaining Apple container 1.6.1
-and the host configuration. Server database rollback requires its own
+restore the prior custom agent binary while retaining the installed Apple
+container runtime and host configuration. Server database rollback requires its own
 pre-upgrade snapshot; mixed-version operation has not been runtime-tested.
 
 See the [Woodpecker 3.21.0 release notes](https://github.com/woodpecker-ci/woodpecker/releases/tag/v3.21.0)
@@ -278,6 +281,8 @@ DNS zones and verify reachability from the helper network. Unset the option
 to retain the default vmnet resolver. This does not change host DNS, TLS, or
 application IP fallbacks. Existing workflows retain their current helper;
 the setting applies when new workflows are created after an agent restart.
+Apple container 1.7.1 also supports DNS defaults in its `config.toml`; when this
+backend option is unset, those runtime defaults can affect the helper resolver.
 Parallel steps intentionally share a writable workspace, so the workflow must
 coordinate conflicting writes.
 
