@@ -11,17 +11,14 @@ concurrent workflows can both use `postgres` without a name collision.
 ## Requirements and build
 
 - Apple silicon Mac, macOS 26 or newer.
-- Apple [`container`](https://github.com/apple/container/releases/tag/1.7.1)
-  **1.7.1**. **1.6.1** and legacy **1.5.0** remain accepted
-  during upgrades.
-  Runtime tests currently cover 1.6.1; 1.7.1 compatibility is based on upstream
-  CLI/API review and unit tests until validated on a host running 1.7.1.
+- Apple [`container`](https://github.com/apple/container/releases/tag/1.8.0)
+  **1.8.0**. Versions **1.7.1**, **1.6.1**, and **1.5.0** remain accepted.
   Other versions are rejected because the backend relies on CLI and JSON shapes.
 - Go **1.27.0** or newer. Go's automatic toolchain download can supply 1.27.0
   when building with an older Go installation and `GOTOOLCHAIN=auto`.
 - A Woodpecker **3.21.0** server accessible over gRPC.
 
-The supported targets are Woodpecker **3.21.0** and Apple container **1.7.1**.
+The supported targets are Woodpecker **3.21.0** and Apple container **1.8.0**.
 To upgrade an existing agent, drain its workflows, retain the prior binary and
 configuration, then rebuild and restart the agent.
 Keep the current Apple container runtime during the Woodpecker upgrade. Upgrade
